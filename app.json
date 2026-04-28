@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Lapshapp",
+    "slug": "lapshapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./ui/logo.png",
+    "scheme": "lapshapp",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./ui/logo.png",
+        "backgroundColor": "#fef8f4"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "rtl": true
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}

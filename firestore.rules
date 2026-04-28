@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Helpers ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // A request is "approved" only if the caller has a /users/{uid} document.
+    // Registration always creates that doc, so this also blocks any account
+    // whose user record was manually deleted (effectively a soft revoke).
+    function isApproved() {
+      return isSignedIn() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isApproved() &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isSelf(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ---- users ----
+    // - Anyone signed in may read the directory (so the app can render names).
+    // - A user may create only their own doc, with role pinned to "member".
+    // - A user may update their own doc but cannot promote themselves.
+    // - Only admins may delete a user.
+    match /users/{uid} {
+      allow read: if isSignedIn();
+
+      allow create: if isSelf(uid)
+                    && request.resource.data.uid == uid
+                    && request.resource.data.role == 'member';
+
+      allow update: if (isSelf(uid)
+                       && request.resource.data.role == resource.data.role) // can't self-promote
+                   || isAdmin();
+
+      allow delete: if isAdmin();
+    }
+
+    // ---- profiles, places, memories, predictions ----
+    // Any approved member may read and write content; only admins may delete.
+    match /profiles/{id}    { allow read, create, update: if isApproved(); allow delete: if isAdmin(); }
+    match /places/{id}      { allow read, create, update: if isApproved(); allow delete: if isAdmin(); }
+    match /memories/{id}    { allow read, create, update: if isApproved(); allow delete: if isAdmin(); }
+    match /predictions/{id} { allow read, create, update: if isApproved(); allow delete: if isAdmin(); }
+
+    // Default deny anything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

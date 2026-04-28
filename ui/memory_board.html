@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lapshapp - זיכרונות</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&amp;family=Caveat:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#cbc3d8",
+                        "secondary": "#615b6e",
+                        "surface-tint": "#7f5353",
+                        "inverse-surface": "#32302e",
+                        "secondary-container": "#e8dff5",
+                        "on-secondary-fixed": "#1e1929",
+                        "surface-container": "#f3ede9",
+                        "inverse-primary": "#f1b8b9",
+                        "primary-fixed-dim": "#f1b8b9",
+                        "surface-container-highest": "#e7e1de",
+                        "on-primary-fixed": "#311213",
+                        "inverse-on-surface": "#f5f0ec",
+                        "surface-dim": "#ded9d5",
+                        "outline-variant": "#d5c2c2",
+                        "on-tertiary-container": "#6a574d",
+                        "tertiary-container": "#e8cec1",
+                        "primary": "#7f5353",
+                        "tertiary-fixed-dim": "#dbc1b5",
+                        "secondary-fixed": "#e8dff5",
+                        "tertiary-fixed": "#f8ddd0",
+                        "on-primary-container": "#7b4f50",
+                        "on-primary-fixed-variant": "#643c3c",
+                        "surface": "#fef8f4",
+                        "surface-container-high": "#ede7e3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#55433a",
+                        "error": "#ba1a1a",
+                        "outline": "#837373",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ffc5c5",
+                        "on-surface-variant": "#514443",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#261811",
+                        "on-secondary-fixed-variant": "#494455",
+                        "primary-fixed": "#ffdad9",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f8f2ef",
+                        "on-surface": "#1d1b19",
+                        "background": "#fef8f4",
+                        "surface-variant": "#e7e1de",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1d1b19",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#686174",
+                        "tertiary": "#6e5a50",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fef8f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-page": "24px",
+                        "stack-sm": "8px",
+                        "gutter-card": "16px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-accent": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "label-sm": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "body-lg": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "headline-md": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "body-md": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "headline-lg": ["'Caveat'", "'Amatic SC'", "cursive"],
+                        "sans": ["'Caveat'", "'Amatic SC'", "cursive"]
+                    },
+                    "fontSize": {
+                        "display-accent": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["16px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["22px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "body-md": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["42px", { "lineHeight": "48px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Ambient dreamy shadows */
+        .shadow-ambient-primary {
+            box-shadow: 0 16px 40px -12px rgba(127, 83, 83, 0.12), 0 4px 12px -4px rgba(127, 83, 83, 0.08);
+        }
+        .shadow-ambient-tertiary {
+            box-shadow: 0 12px 32px -8px rgba(232, 206, 193, 0.4);
+        }
+        /* Subtle paper texture overlay using CSS */
+        .bg-paper-texture {
+            background-color: #fef8f4;
+            background-image: 
+                radial-gradient(circle at 100% 150%, var(--tw-colors-tertiary-container) 0%, transparent 50%),
+                radial-gradient(circle at 0% 0%, #ffffff 0%, transparent 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-paper-texture text-on-background min-h-screen font-sans selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- JSON Component: TopAppBar -->
+<header class="bg-[#FFC5C5]/10 dark:bg-zinc-950/40 backdrop-blur-md border-none shadow-[0_10px_30px_-15px_rgba(255,197,197,0.3)] fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4">
+<button class="text-rose-400 dark:text-rose-300 font-sans font-bold hover:opacity-80 transition-opacity active:scale-95 duration-200 flex items-center justify-center w-10 h-10 rounded-full bg-white/50">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+<img alt="Lapshapp Logo" class="w-12 h-12 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida/ADBb0uhPBBDuhbgJtjsGUpTJhdf7TM3R6P-Qo0jiycw09EM5GSgiQo_sraDs2Wy4-S3i_s-WnyDTzmaQvgD2iBJg01Vz7huyjQdTEEmYKtvSA-I1CbqGmFCOsX9KGY8RYB_2ZvCIbffXTXUCUj9VGyiVrFxSK4oKCDM5axwOUc7IyGFw4FgIMc3plWgivZpTcZh8Dnn7v0oyrDauuJm8SLfGqu_2TnY2lyPuyIPkNvUEVGf9wHKt5XbfYAzg6bt4ufuT6N10N29ZoSCjUcE"/>
+<div class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" data-alt="close-up portrait of a smiling young woman with natural makeup in soft daylight, dreamy mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkYBl0xb1p3oAQe2pMzsHyfCRKLl60tl7m4cqgcE9516pbx1vtRTXF5q6pZndX08xrvXJDouPvYQ9IrppMNpNmBSfFXueJHq0v1mXwiIrt-wtqiasj3ny1fG0g4o4AYrZ_dUN--MF-Gt8N3ZWha49Bs0K3TDXRIyf7qaO6ROidyYAm1ATVohq_uvIqcvPnrVX7WO34mVEhy3Nn3dRphnAYe-9q2x95A_5DmiTpO2tnbwTX--VDHhssa7eCNB574HYEbCuTMehqnoeY"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-[100px] pb-[120px] px-6 max-w-md mx-auto relative">
+<!-- Decorative Header Doodle -->
+<div class="absolute top-[80px] left-4 text-inverse-primary opacity-60 z-0">
+<svg fill="none" height="48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="48">
+<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+</div>
+<div class="mb-stack-lg relative z-10 text-center">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2 font-bold">האלבום שלנו</h2>
+<p class="font-body-md text-body-md text-tertiary">רגעים קטנים, שמורים לנצח.</p>
+</div>
+<!-- Timeline Container -->
+<div class="relative before:absolute before:inset-0 before:mr-[19px] before:translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/20 before:via-tertiary/20 before:to-transparent space-y-12">
+<!-- Memory Item 1: Bento Collage -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+<!-- Timeline Dot -->
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-primary/10 shadow-sm text-primary shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 absolute right-0 md:static">
+<span class="material-symbols-outlined text-[18px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Card -->
+<div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] mr-auto md:mr-0 bg-surface-container-lowest rounded-[24px] p-5 shadow-ambient-primary border border-surface-variant/40 relative overflow-hidden">
+<!-- Date Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container mb-4">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">12 באוגוסט, 2023</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 font-bold">אחר הצהריים שטוף שמש בפארק</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5 line-clamp-3">יום מושלם מלא בצחוק, כריכים ומרדף אחרי פרפרים. שכבנו על השמיכה המשובצת עד שקיעת החמה, מקשיבים לעצים.</p>
+<!-- Bento Grid Collage -->
+<div class="grid grid-cols-2 gap-2 h-48">
+<div class="col-span-1 row-span-2 rounded-xl overflow-hidden shadow-ambient-tertiary">
+<img alt="Picnic basket" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="close-up of a woven picnic basket on a checkered blanket in a sunlit park, soft airy lighting, nostalgic mood, warm tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXr5r6o6RETwL-AvVLJ1GiASIv-FqCVDF-O7N6D8p0ZhfudplNZ43oyfBAe6a6Aw3NBWh3DuFaswb3ZZ38TCOA6cSIY5qbpQAZPjWwt6nfWQMInqsg3HrFK8up7QQkKjM5BHL92LTlkm22VRTz5N569VUJqVLesYuHiuRQVK0uxc_6CUnOmB1h924TEBC-VptKeZO2La0gAyW9wfJThmp3Ke6VfsBTe4nHEqo7f-Qi8tlnMunjsrHpfAvNXQrEIK5FfKwdGyTbxiwq"/>
+</div>
+<div class="col-span-1 row-span-1 rounded-xl overflow-hidden shadow-sm">
+<img alt="Flowers" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="macro shot of wild daisies in a sunny field, soft focus green background, dreamy morning light, pastel tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNlTNAShmT3ua1phRYRLx2F8lbjZKwl3iYggbIadYFaN_aUjSSfNvE3vVIkgPaOUvFWWUzLb7vJ-jcPf11RILLm_UePNmOT_NBmPdZH9iN3g9rPQrbmuKCM8pi2jWiI3tC2c2IBTMF-FNn0RUFv3mHyYYoqh9fBJtVkmivKIkxt4KsF2-go6vrorUC6QRKAXpQRpcSrt4tPzYlKVJYRRl-gTbwerTNHlQhVMiDcrN3WJSEEHFzAhOVNuln3kjAW50tp206HyomKu5d"/>
+</div>
+<div class="col-span-1 row-span-1 rounded-xl overflow-hidden shadow-sm">
+<img alt="Hands" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="two hands holding a vintage teacup outdoors, warm golden hour sunlight, intimate and cozy mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0DBS__3hGcWkvwoVHy7OddtRsbf3wXE4VQhRma2SgyS44cLtE4bgCCcEQ7od6fSpAdclXbWYotISfcB8BTjYNKHEjCoaRXifHjuqZl6j3wNAeSjqCxj4SoMjHbfsw-WAHe2LrSysrXFtfqhk6GKv0l6nVbeR8px5QPV32LQV7xWqsQj7S0QJqrfwpooZUAHrMm8AmVZrngNfcXLnIoCLcIf7clSkXJZCnVsdJPLgPDuVlR-PX-XwbpfnZfooJAu4D2lT7ubiG7Gg"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Memory Item 2: Large Focus Image -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<!-- Timeline Dot -->
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-primary/10 shadow-sm text-tertiary shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 absolute right-0 md:static">
+<span class="material-symbols-outlined text-[18px]" data-icon="ac_unit">ac_unit</span>
+</div>
+<!-- Card -->
+<div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] mr-auto md:mr-0 bg-surface-container-lowest rounded-[24px] p-4 shadow-ambient-primary border border-surface-variant/40">
+<div class="rounded-xl overflow-hidden mb-4 relative h-56 shadow-sm">
+<img alt="Winter wonderland" class="w-full h-full object-cover" data-alt="snow covered pine branches with soft warm sunlight peeking through, dreamy winter atmosphere, pastel sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVGfo8-FO3RejDRKKw11wbAB3hkvbSuyZI7AmD0NWp_E4g1Ca00nFqTyWI61wUbsI4hSnNFKTfNpLqGd6Wh_bjk6uH6qXhIkBYcXAHenkWGIfzowUUuiNTBSOHM5CnaPKoov6TuCOsJEztEl6dnHBlftGaDPhEYGSxk9mGIUEhIMD-d0p0NKjav5RwxXvT_oAj0h3Y7DqFJYcdBhZ7-bci3-XhgVVcIcuhfIMSSA32J2jYx2TtSVRw786LC5McGb8wkWEPlKVl5PaN"/>
+<!-- Floating Doodle -->
+<div class="absolute top-3 left-3 text-white/80 drop-shadow-md">
+<svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24">
+<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path>
+</svg>
+</div>
+</div>
+<div class="px-2">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">שלג ראשון</h3>
+<span class="font-label-sm text-label-sm text-tertiary opacity-70">4 בדצמ׳, 2023</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">להתעורר לעולם לבן טהור. שתינו שוקו חם ליד החלון וצפינו בפתיתי השלג רוקדים.</p>
+</div>
+</div>
+</div>
+<!-- Memory Item 3: Text Heavy / Reflection -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<!-- Timeline Dot -->
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-primary/10 shadow-sm text-secondary shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 absolute right-0 md:static">
+<span class="material-symbols-outlined text-[18px]" data-icon="bedtime">bedtime</span>
+</div>
+<!-- Card -->
+<div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] mr-auto md:mr-0 bg-surface-container-highest rounded-[24px] p-6 shadow-ambient-primary border border-surface-container/50 relative">
+<!-- Decorative paper tape effect -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-white/40 backdrop-blur-sm shadow-sm rotate-2 z-20" style="clip-path: polygon(0 0, 100% 5%, 95% 100%, 5% 95%);"></div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/50 text-tertiary mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">15 במרץ, 2024</span>
+</div>
+<h3 class="font-display-accent text-[28px] text-primary mb-3 leading-tight font-bold">בקרי יום ראשון שקטים</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic opacity-90">"לפעמים הזיכרונות הכי טובים הם אלו שבהם שום דבר לא קורה. רק צליל הגשם, קפה טרי, והידיעה שאני בדיוק איפה שאני צריך להיות."</p>
+<div class="mt-6 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="Coffee" class="w-full h-full object-cover" data-alt="soft focus shot of a ceramic coffee mug on wrinkled white linen bedsheets, warm morning sunlight, peaceful and intimate mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDreUqNuR2iqikGvLKlF6IrI2pkJHfZ4YbhVC0kK54-vu4Azc5eGurqjpHUcL98zky-mH03hIi1EpGwmid2-PcXniktKhvw37hPtmcryBop1SkQwsIZVsxUV0WngGdyUpPHdqt2_mPRCcFteXlEyn2DX4eZhYeTOJaWppWuQQsQztxwth5W6BkWe-O-vHN5wYtephkb2gGQofc-vXAZctFz4c6YQv2hbmllw1nYsTkm1Mgm1nLLALedrH1I7gwfFp-iQZ2BbIy9ySSr"/>
+</div>
+<span class="text-lg font-sans text-secondary">מחשבה שקטה.</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- JSON Component: BottomNavBar -->
+<nav class="bg-white/80 dark:bg-zinc-900/90 backdrop-blur-xl border-t border-rose-100/50 dark:border-zinc-800 shadow-[0_-10px_40px_rgba(255,197,197,0.2)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 rounded-t-[32px] font-sans font-bold text-[14px] uppercase tracking-widest">
+<!-- Inactive: Group -->
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="group">group</span>
+</a>
+<!-- Inactive: Favorite -->
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="favorite">favorite</span>
+</a>
+<!-- Active: Auto Stories (Memories) -->
+<a class="flex flex-col items-center justify-center bg-rose-50 dark:bg-rose-900/20 text-rose-500 dark:text-rose-300 rounded-full w-12 h-12 relative after:content-['✦'] after:absolute after:-top-1 after:-right-1 after:text-[10px] hover:text-rose-400 dark:hover:text-rose-200 transition-colors scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="auto_stories" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</a>
+<!-- Inactive: Crystal Ball -->
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="crystal_ball">glass_cup</span>
+</a>
+</nav>
+</body></html>

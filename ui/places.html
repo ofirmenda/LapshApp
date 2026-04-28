@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lapshapp - מקומות שהיינו בהם</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#cbc3d8",
+                        "secondary": "#615b6e",
+                        "surface-tint": "#7f5353",
+                        "inverse-surface": "#32302e",
+                        "secondary-container": "#e8dff5",
+                        "on-secondary-fixed": "#1e1929",
+                        "surface-container": "#f3ede9",
+                        "inverse-primary": "#f1b8b9",
+                        "primary-fixed-dim": "#f1b8b9",
+                        "surface-container-highest": "#e7e1de",
+                        "on-primary-fixed": "#311213",
+                        "inverse-on-surface": "#f5f0ec",
+                        "surface-dim": "#ded9d5",
+                        "outline-variant": "#d5c2c2",
+                        "on-tertiary-container": "#6a574d",
+                        "tertiary-container": "#e8cec1",
+                        "primary": "#7f5353",
+                        "tertiary-fixed-dim": "#dbc1b5",
+                        "secondary-fixed": "#e8dff5",
+                        "tertiary-fixed": "#f8ddd0",
+                        "on-primary-container": "#7b4f50",
+                        "on-primary-fixed-variant": "#643c3c",
+                        "surface": "#fef8f4",
+                        "surface-container-high": "#ede7e3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#55433a",
+                        "error": "#ba1a1a",
+                        "outline": "#837373",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ffc5c5",
+                        "on-surface-variant": "#514443",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#261811",
+                        "on-secondary-fixed-variant": "#494455",
+                        "primary-fixed": "#ffdad9",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f8f2ef",
+                        "on-surface": "#1d1b19",
+                        "background": "#fef8f4",
+                        "surface-variant": "#e7e1de",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1d1b19",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#686174",
+                        "tertiary": "#6e5a50",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fef8f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-page": "24px",
+                        "stack-sm": "8px",
+                        "gutter-card": "16px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-accent": ["'Amatic SC'", "cursive"],
+                        "label-sm": ["'Amatic SC'", "cursive"],
+                        "body-lg": ["'Amatic SC'", "cursive"],
+                        "headline-md": ["'Amatic SC'", "cursive"],
+                        "body-md": ["'Amatic SC'", "cursive"],
+                        "headline-lg": ["'Amatic SC'", "cursive"]
+                    },
+                    "fontSize": {
+                        "display-accent": ["42px", { "lineHeight": "48px", "letterSpacing": "0em", "fontWeight": "700" }],
+                        "label-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "body-md": ["22px", { "lineHeight": "30px", "fontWeight": "700" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrapbook Shadows & Utilities */
+        .ambient-shadow-primary {
+            box-shadow: 0 16px 40px -12px rgba(127, 83, 83, 0.12);
+        }
+        .ambient-shadow-float {
+            box-shadow: 0 20px 50px -10px rgba(255, 197, 197, 0.4);
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        
+        /* Background Dreamy Glow */
+        .bg-glow-layer {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background-color: theme('colors.background');
+        }
+        .bg-glow-blob-1 {
+            position: absolute;
+            top: -10%; left: -5%;
+            width: 60vw; height: 60vw;
+            background-color: theme('colors.primary-fixed');
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+        }
+        .bg-glow-blob-2 {
+            position: absolute;
+            bottom: -20%; right: -10%;
+            width: 70vw; height: 70vw;
+            background-color: theme('colors.secondary-container');
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background -->
+<div class="bg-glow-layer">
+<div class="bg-glow-blob-1"></div>
+<div class="bg-glow-blob-2"></div>
+</div>
+<!-- TopAppBar -->
+<header class="bg-[#FFC5C5]/10 dark:bg-zinc-950/40 backdrop-blur-md text-rose-400 dark:text-rose-300 font-['Amatic_SC'] font-bold docked full-width top-0 border-none shadow-[0_10px_30px_-15px_rgba(255,197,197,0.3)] fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+</button>
+<div class="flex-1 flex justify-center items-center">
+<img alt="Lapshapp Logo" class="h-10 w-auto rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhPBBDuhbgJtjsGUpTJhdf7TM3R6P-Qo0jiycw09EM5GSgiQo_sraDs2Wy4-S3i_s-WnyDTzmaQvgD2iBJg01Vz7huyjQdTEEmYKtvSA-I1CbqGmFCOsX9KGY8RYB_2ZvCIbffXTXUCUj9VGyiVrFxSK4oKCDM5axwOUc7IyGFw4FgIMc3plWgivZpTcZh8Dnn7v0oyrDauuJm8SLfGqu_2TnY2lyPuyIPkNvUEVGf9wHKt5XbfYAzg6bt4ufuT6N10N29ZoSCjUcE"/>
+</div>
+<!-- Desktop Nav Cluster (Hidden on Mobile) -->
+<nav class="hidden md:flex gap-6 absolute left-1/2 -translate-x-1/2">
+<button class="text-rose-300 dark:text-zinc-500 hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase tracking-widest flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">group</span>
+<span>קבוצה</span>
+</button>
+<button class="text-rose-600 dark:text-rose-300 hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase tracking-widest flex flex-col items-center gap-1 relative after:content-['✦'] after:absolute after:-top-2 after:right-auto after:-left-4 after:text-[14px]">
+<span class="material-symbols-outlined icon-fill">favorite</span>
+<span>מועדפים</span>
+</button>
+<button class="text-rose-300 dark:text-zinc-500 hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase tracking-widest flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">auto_stories</span>
+<span>סיפורים</span>
+</button>
+<button class="text-rose-300 dark:text-zinc-500 hover:opacity-80 transition-opacity font-label-sm text-label-sm uppercase tracking-widest flex flex-col items-center gap-1">
+<span class="material-symbols-outlined">glass_cup</span>
+<span>קסם</span>
+</button>
+</nav>
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-highest">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="close-up portrait of young woman with natural makeup in soft warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0aLB2oikLAvDAXp5dNavX9G9EJO8GZa2FUOE0oREaNzvozZ4Dxyc0UYcuSaLhSPWB4Muwzua2Wc_a2SWUJ9F27pud4rE9w38pHGRk4jHYOtq6fl-rE74is6npQfPM0inT8EXo7o9w_vxXAHAtuSJGowjFAY2UMutsrnebgKc2U3YxlQZ5mQpnGrKGjjaSTCOBQC7jPi893Ipv-CS2vdRhqe3CMaNl3A6PXvN3uAc_rwxsnEOG2ksIDMNfCiII7gmTHyqKz2Tw_mfX"/>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="pt-[100px] pb-[120px] md:pb-stack-lg px-margin-page max-w-5xl mx-auto min-h-screen">
+<!-- Page Header -->
+<div class="mb-stack-lg relative pt-4">
+<h1 class="font-display-accent text-display-accent text-on-surface relative z-10 flex items-center gap-3 font-bold">
+                מקומות שהיינו בהם
+                <svg class="text-primary-container inline-block -mt-2" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"></path>
+</svg>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-sm max-w-md relative z-10">
+                ספר הזכרונות הקטן והנעים שלנו של מקומות בילוי אהובים, פנינים נסתרות וזכרונות משותפים.
+            </p>
+<!-- Hand-drawn decorative swash -->
+<svg class="absolute top-14 right-0 w-64 h-12 text-secondary-container -z-0 pointer-events-none" fill="none" viewbox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M195 30 Q 150 5, 100 20 T 5 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+</svg>
+</div>
+<!-- Asymmetric Bento / Masonry Grid -->
+<div class="masonry-grid">
+<!-- Card 1: Highly Rated -->
+<article class="masonry-item bg-surface-container-lowest rounded-[24px] p-gutter-card ambient-shadow-primary relative overflow-hidden group">
+<!-- Image -->
+<div class="relative w-full h-[220px] mb-stack-md rounded-[16px] overflow-hidden">
+<img alt="Cafe interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="interior of a cozy sunlit cafe with wooden tables potted plants and large windows casting soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZNPshbIKThC66whAcf1sWv9qbySZaOr-pFBCT-vuU5hDAUe8X-8VyhePJ3p9qn-2K5tlhnjXOORVF6Aoi-umIaPNDmswGFbw3bzrcvizn3fARPFNKv05M6kFBLjhXed6IQCoW_SVDnJYFM6niULfJtL4qEtaI4WlSbE8YV7hfD1Jpt6tew462Y4CnWhhmJBIo8rHCdWkL1fdclUz7EI_IcaLB0CWe4G651NgJkg1OGaoUXmvyClqShex1ozGGvR03knRU-HHTlzGF"/>
+<!-- Tag Floating on Image -->
+<div class="absolute top-3 right-3 bg-tertiary-container/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-on-tertiary-container icon-fill">favorite</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase">הייתי חוזרת</span>
+</div>
+</div>
+<!-- Content -->
+<div class="mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-3 font-bold">בית המאצ'ה הקטן</h2>
+<div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">שירות</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אוכל</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אווירה</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">מחיר</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                    אובססיבית לחלוטין למאצ'ה תות שלהם. ישבנו ליד החלון שלוש שעות ופשוט דיברנו. האווירה כל כך עדינה והפלייליסטים מושלמים.
+                </p>
+<!-- Comments Section -->
+<div class="mb-stack-md space-y-2.5">
+<div class="flex gap-2 items-start">
+<img alt="Friend 1" class="w-6 h-6 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXCD3Is1zVFOXE-czz6eFwKTWf8h35W8Hjlr5EJWRk2WA5YZVnTYQ3BBQwP4dJJ-PgXDMTGH8xg22yRISpQLdetN4UDBpJ6OxFj9X08c2HtDAY11suFCMSWpt_b4pvZOmeaIsB7s8_6WQ505rZMjKrteOrhLj1lPGQ21xcEDH8ebAwz5Ho8rEBDI8Rq_bEpV3VyUpNPTwIMb3ZNqVovFgGyJ1FUH9xW4awa2nl22ItSYYmc2ESyn8IREOIUPjvgmLv3_FhXOGJQsJl"/>
+<div class="bg-surface-container-low rounded-2xl rounded-tr-sm px-3 py-1.5 text-[16px] font-bold font-['Amatic_SC'] leading-snug text-on-surface-variant w-full">
+                        המאצ'ה הייתה 10/10! 🍵
+                    </div>
+</div>
+<div class="flex gap-2 items-start">
+<img alt="Friend 2" class="w-6 h-6 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdXul51Asy_2MOEJJzEwbPQDOXRmde_aBsDa03uZR1EoYLt_jBGFJBahK3WSy1zs34BFLHSF5pHVjfIze7eSQk4mX2lluHAF-_ArcVI3T8RQi9aUsYfjtZhH4-pfLXDoVO-14EN5XBJcDixBaDYyYX_KGC2tg1x83cg6GfMnXYJxrTFeTvWJ7AcmdIQVUTPJh9xGFC42Y7Il3yrFazqwHbT_lkmth-GgO693yuTRbNKgOu660Q6mSl45M7X0yOMv1k9R6l7dAolA3n"/>
+<div class="bg-surface-container-low rounded-2xl rounded-tr-sm px-3 py-1.5 text-[16px] font-bold font-['Amatic_SC'] leading-snug text-on-surface-variant w-full">
+                        האווירה הכי טובה שיש, לא יכול לחכות לחזור.
+                    </div>
+</div>
+</div>
+<!-- Footer: Avatars -->
+<div class="flex items-center gap-3 mt-auto pt-3 border-t border-surface-variant/50">
+<div class="flex -space-x-2 space-x-reverse">
+<img alt="Friend 1" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="smiling face of a young woman with short brown hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXCD3Is1zVFOXE-czz6eFwKTWf8h35W8Hjlr5EJWRk2WA5YZVnTYQ3BBQwP4dJJ-PgXDMTGH8xg22yRISpQLdetN4UDBpJ6OxFj9X08c2HtDAY11suFCMSWpt_b4pvZOmeaIsB7s8_6WQ505rZMjKrteOrhLj1lPGQ21xcEDH8ebAwz5Ho8rEBDI8Rq_bEpV3VyUpNPTwIMb3ZNqVovFgGyJ1FUH9xW4awa2nl22ItSYYmc2ESyn8IREOIUPjvgmLv3_FhXOGJQsJl"/>
+<img alt="Friend 2" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="smiling man with a beard wearing a grey shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdXul51Asy_2MOEJJzEwbPQDOXRmde_aBsDa03uZR1EoYLt_jBGFJBahK3WSy1zs34BFLHSF5pHVjfIze7eSQk4mX2lluHAF-_ArcVI3T8RQi9aUsYfjtZhH4-pfLXDoVO-14EN5XBJcDixBaDYyYX_KGC2tg1x83cg6GfMnXYJxrTFeTvWJ7AcmdIQVUTPJh9xGFC42Y7Il3yrFazqwHbT_lkmth-GgO693yuTRbNKgOu660Q6mSl45M7X0yOMv1k9R6l7dAolA3n"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">ביקרנו ב-12 ביוני</span>
+</div>
+</article>
+<!-- Card 2: Neutral / Aesthetic focused -->
+<article class="masonry-item bg-surface-container-lowest rounded-[24px] p-gutter-card ambient-shadow-primary relative overflow-hidden group">
+<!-- Image -->
+<div class="relative w-full h-[180px] mb-stack-md rounded-[16px] overflow-hidden">
+<img alt="Restaurant interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="dimly lit moody restaurant interior with exposed brick warm pendant lights and empty tables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDohkld2ZOceDMuOxL1K1TBIB7wJ273Mz5It8Vlw5yhgI8JfOVE95R90w47WG5uEwzTSkM4uSDMfV_1z_204VWoHo1jaHWF8tNkr7ZCJkr7PioUEueCApr9r3NTL94YYog5t0GSDex4glVuC4EPtLc38T03VPbPSDAOu4AxBLh-LLuwDjVqsbM3-pcVFc3cYxkdedSHjSU7gGoUwT4eA0OuNXkEshquJyi9YqMc-JHkIsCUcbdyK4XX_MSoxjdOS12hWpMzZq2UQEW6"/>
+<div class="absolute top-3 right-3 bg-surface-variant/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">פעם אחת הספיקה</span>
+</div>
+</div>
+<div class="mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-3 font-bold">דיינר חצות</h2>
+<div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">שירות</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אוכל</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אווירה</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">מחיר</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                    האסתטיקה מהממת, מאוד קודרת וקולנועית. אבל היה רועש להחריד והאוכל היה רק בסדר. שמחה שצילמנו, אבל כנראה לא נמהר לחזור.
+                </p>
+<!-- Comments Section -->
+<div class="mb-stack-md space-y-2.5">
+<div class="flex gap-2 items-start">
+<img alt="Friend 1" class="w-6 h-6 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkNhHacoBYEYMDi-Pwu4EuZEvnpsTAsktSpFGh1XWZxvPQfkvKiFTXjgOBSIlBtvoz0f2epI8ZaUCr6d4KfhxOr152i9bFjEGVLUlLUgAd9O1XkgOmWY7CF_-yE4quRbm1JdECTe92R5R_QJjhHPKRXz9CRdvytUP6IEjDisf56Og9IHNtf2b21vaCwYuVcm_1EgruMoUQpvvlU3l8wZWnCmF7DaxRIkPg3LNz_BevakfmHDh8UGA5Bz9YULniH5ibJpQIay5qu5U1"/>
+<div class="bg-surface-container-low rounded-2xl rounded-tr-sm px-3 py-1.5 text-[16px] font-bold font-['Amatic_SC'] leading-snug text-on-surface-variant w-full">
+                        רועש מדי, לא הצלחתי לשמוע את עצמי חושבת 😅
+                    </div>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-auto pt-3 border-t border-surface-variant/50">
+<div class="flex -space-x-2 space-x-reverse">
+<img alt="Friend 1" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="smiling face of a young woman with short brown hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkNhHacoBYEYMDi-Pwu4EuZEvnpsTAsktSpFGh1XWZxvPQfkvKiFTXjgOBSIlBtvoz0f2epI8ZaUCr6d4KfhxOr152i9bFjEGVLUlLUgAd9O1XkgOmWY7CF_-yE4quRbm1JdECTe92R5R_QJjhHPKRXz9CRdvytUP6IEjDisf56Og9IHNtf2b21vaCwYuVcm_1EgruMoUQpvvlU3l8wZWnCmF7DaxRIkPg3LNz_BevakfmHDh8UGA5Bz9YULniH5ibJpQIay5qu5U1"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">ביקרנו ב-04 במאי</span>
+</div>
+</article>
+<!-- Card 3: Outdoor / Text Heavy -->
+<article class="masonry-item bg-surface-container-lowest rounded-[24px] p-gutter-card ambient-shadow-primary relative overflow-hidden group">
+<!-- Image -->
+<div class="relative w-full h-[260px] mb-stack-md rounded-[16px] overflow-hidden">
+<img alt="Park picnic" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="picnic blanket spread on lush green grass with dappled sunlight filtering through autumn trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn0VaQNYXvITclplqsCm0Kk_OflBmK0UkT8PeImMXOY3fbOxfBjziOpfmU4zhN-njOXILrRHTDGprwzivBBfnFx789ow_v7W8VXBUohvYcjAhP3DRPQ-Mvhog-F5gkLXDPyvGZh1tHcvj7ADEVzSUJ65U53w6s7I2RqaE5U3phAZu-z0Lsh-tUH5cKFE1OthNpY9W-llKNdnQEHra8u4Q64_zp9JEe9F8YTiWYylbBiBDTchMSEJJEciVnAru0c-BC_AgVtez_s1qf"/>
+<div class="absolute top-3 right-3 bg-tertiary-container/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-on-tertiary-container icon-fill">favorite</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase">הייתי חוזרת</span>
+</div>
+</div>
+<div class="mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-3 font-bold">הגנים הבוטניים מערב</h2>
+<div class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">שירות</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] text-outline-variant">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אוכל</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">אווירה</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">מחיר</span>
+<div class="flex gap-0.5 text-inverse-primary">
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+<span class="material-symbols-outlined text-[12px] icon-fill">star</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                    מקום הפיקניק האהוב עלינו. הבאנו כריכים מהמעדנייה ברחוב ופשוט שכבנו מתחת לעץ האלון הגדול ציירנו וקראנו. אנרגיה מושלמת ליום ראשון.
+                </p>
+<!-- Comments Section -->
+<div class="mb-stack-md space-y-2.5">
+<div class="flex gap-2 items-start">
+<img alt="Friend 2" class="w-6 h-6 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJLCM6lU70YKksxZ_Rm-YeDLKOQuuJTh8wSWYivNqMF0KF1jk25U_O3sZNhkgKPCbBF8ZCnPh0pafnOk5mINcrtnTlef-JLNwX9F5ISE7ddBroqJ_bhNFY-G1QvLDwGOCaCuS0MJsJltVN1TSpIY53-IZlTnA7cJbIUUNVgZ-haef-34fU_zoCoxWQ8WHiSV51_dBDVbuAkpsc6YbMVnHHo5MbeGptaA7KB7_ixp_utXN44XCuqVf37h5tSE6yLDzBL5o5ihT-H1zE"/>
+<div class="bg-surface-container-low rounded-2xl rounded-tr-sm px-3 py-1.5 text-[16px] font-bold font-['Amatic_SC'] leading-snug text-on-surface-variant w-full">
+                        הכריך היה לא נורמלי! 🥪
+                    </div>
+</div>
+<div class="flex gap-2 items-start">
+<img alt="User profile" class="w-6 h-6 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKxk5UHgQ2KNRNZkwwngFUHktWxzh95aT1awHv_Lf5doiqyqtECboIaisObMhr65ZtTOpLA2TatpTd06vUXrrEDZblpTuR6LBXjUCYKsiJEcJTr43SRXWftlyI3qKmJ7yNEzRZR7cRxdJZbInLvdhGH8xr51DcXcs7TOgkgyfsKZwjryBSLT9DowesoitQqVLIQCFKTbiqaq0lIiwGqeWgXo-GvOxRhI1AHsE0w4A2fnL33PHkmctFlQsQUJgvCWCVX3YrnRAbub_J"/>
+<div class="bg-surface-container-low rounded-2xl rounded-tr-sm px-3 py-1.5 text-[16px] font-bold font-['Amatic_SC'] leading-snug text-on-surface-variant w-full">
+                        מקום מושלם לנמנום מתחת לעץ האלון הזה 🌳
+                    </div>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-auto pt-3 border-t border-surface-variant/50">
+<div class="flex -space-x-2 space-x-reverse">
+<img alt="User profile" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="close-up portrait of young woman with natural makeup in soft warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKxk5UHgQ2KNRNZkwwngFUHktWxzh95aT1awHv_Lf5doiqyqtECboIaisObMhr65ZtTOpLA2TatpTd06vUXrrEDZblpTuR6LBXjUCYKsiJEcJTr43SRXWftlyI3qKmJ7yNEzRZR7cRxdJZbInLvdhGH8xr51DcXcs7TOgkgyfsKZwjryBSLT9DowesoitQqVLIQCFKTbiqaq0lIiwGqeWgXo-GvOxRhI1AHsE0w4A2fnL33PHkmctFlQsQUJgvCWCVX3YrnRAbub_J"/>
+<img alt="Friend 2" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="smiling man with a beard wearing a grey shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJLCM6lU70YKksxZ_Rm-YeDLKOQuuJTh8wSWYivNqMF0KF1jk25U_O3sZNhkgKPCbBF8ZCnPh0pafnOk5mINcrtnTlef-JLNwX9F5ISE7ddBroqJ_bhNFY-G1QvLDwGOCaCuS0MJsJltVN1TSpIY53-IZlTnA7cJbIUUNVgZ-haef-34fU_zoCoxWQ8WHiSV51_dBDVbuAkpsc6YbMVnHHo5MbeGptaA7KB7_ixp_utXN44XCuqVf37h5tSE6yLDzBL5o5ihT-H1zE"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">ביקרנו ב-22 ביולי</span>
+</div>
+<!-- Doodle -->
+<svg class="absolute bottom-4 left-4 text-primary-fixed-dim w-12 h-12 opacity-50" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="currentColor"></path>
+</svg>
+</article>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-[100px] md:bottom-8 left-margin-page bg-gradient-to-tr from-primary-fixed-dim to-tertiary-fixed text-on-primary-fixed w-16 h-16 rounded-full flex items-center justify-center ambient-shadow-float z-40 hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- BottomNavBar (Mobile Only per Layout Anchor) -->
+<nav class="md:hidden bg-white/80 dark:bg-zinc-900/90 backdrop-blur-xl text-rose-400 dark:text-rose-300 font-['Amatic_SC'] font-bold text-[14px] uppercase tracking-widest docked full-width bottom-0 rounded-t-[32px] border-t border-rose-100/50 dark:border-zinc-800 shadow-[0_-10px_40px_rgba(255,197,197,0.2)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4">
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors">
+<span class="material-symbols-outlined text-[24px]">group</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-rose-50 dark:bg-rose-900/20 text-rose-500 dark:text-rose-300 rounded-full w-12 h-12 relative after:content-['✦'] after:absolute after:-top-1 after:right-auto after:-left-1 after:text-[10px] hover:text-rose-400 dark:hover:text-rose-200 transition-colors Active: scale-90 duration-300 ease-out">
+<span class="material-symbols-outlined text-[24px] icon-fill">favorite</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors">
+<span class="material-symbols-outlined text-[24px]">auto_stories</span>
+</button>
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors">
+<span class="material-symbols-outlined text-[24px]">glass_cup</span>
+</button>
+</nav>
+</body></html>

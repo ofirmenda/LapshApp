@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>לאפש-אפ - פרופילים</title>
+<!-- Google Fonts: Amatic SC and Varela Round for scrapbook aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&amp;family=Varela+Round&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#cbc3d8",
+                        "secondary": "#615b6e",
+                        "surface-tint": "#7f5353",
+                        "inverse-surface": "#32302e",
+                        "secondary-container": "#e8dff5",
+                        "on-secondary-fixed": "#1e1929",
+                        "surface-container": "#f3ede9",
+                        "inverse-primary": "#f1b8b9",
+                        "primary-fixed-dim": "#f1b8b9",
+                        "surface-container-highest": "#e7e1de",
+                        "on-primary-fixed": "#311213",
+                        "inverse-on-surface": "#f5f0ec",
+                        "surface-dim": "#ded9d5",
+                        "outline-variant": "#d5c2c2",
+                        "on-tertiary-container": "#6a574d",
+                        "tertiary-container": "#e8cec1",
+                        "primary": "#7f5353",
+                        "tertiary-fixed-dim": "#dbc1b5",
+                        "secondary-fixed": "#e8dff5",
+                        "tertiary-fixed": "#f8ddd0",
+                        "on-primary-container": "#7b4f50",
+                        "on-primary-fixed-variant": "#643c3c",
+                        "surface": "#fef8f4",
+                        "surface-container-high": "#ede7e3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#55433a",
+                        "error": "#ba1a1a",
+                        "outline": "#837373",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ffc5c5",
+                        "on-surface-variant": "#514443",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#261811",
+                        "on-secondary-fixed-variant": "#494455",
+                        "primary-fixed": "#ffdad9",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f8f2ef",
+                        "on-surface": "#1d1b19",
+                        "background": "#fef8f4",
+                        "surface-variant": "#e7e1de",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1d1b19",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#686174",
+                        "tertiary": "#6e5a50",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fef8f4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    spacing: {
+                        "stack-lg": "32px",
+                        "margin-page": "24px",
+                        "stack-sm": "8px",
+                        "gutter-card": "16px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    fontFamily: {
+                        "display-accent": ["Amatic SC", "cursive"],
+                        "label-sm": ["Varela Round", "sans-serif"],
+                        "body-lg": ["Varela Round", "sans-serif"],
+                        "headline-md": ["Amatic SC", "cursive"],
+                        "body-md": ["Varela Round", "sans-serif"],
+                        "headline-lg": ["Amatic SC", "cursive"]
+                    },
+                    fontSize: {
+                        "display-accent": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-lg": ["18px", { lineHeight: "26px", fontWeight: "400" }],
+                        "headline-md": ["22px", { lineHeight: "28px", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container antialiased">
+<!-- Ambient Background Gradient & Grain -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-60">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-colors-primary-container),_transparent_50%)] opacity-30"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-colors-secondary-container),_transparent_50%)] opacity-40"></div>
+</div>
+<!-- Floating Background Doodles (Scrapbook feel) -->
+<svg class="fixed top-24 right-4 w-8 h-8 text-secondary-fixed-dim pointer-events-none z-[-1]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M12 2v20M17 5l-10 14M22 12H2M19 17L5 7"></path>
+</svg>
+<svg class="fixed bottom-32 left-6 w-12 h-12 text-primary-fixed-dim pointer-events-none z-[-1] opacity-70" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M12 2C12 2 14 9 20 12C14 15 12 22 12 22C12 22 10 15 4 12C10 9 12 2 12 2Z"></path>
+</svg>
+<!-- TopAppBar (From JSON) -->
+<header class="bg-[#FFC5C5]/10 dark:bg-zinc-950/40 backdrop-blur-md fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 shadow-[0_10px_30px_-15px_rgba(255,197,197,0.3)] border-none font-['Varela_Round'] font-medium">
+<button class="text-rose-400 dark:text-rose-300 hover:opacity-80 transition-opacity active:scale-95 duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<img alt="Lapsha Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhPBBDuhbgJtjsGUpTJhdf7TM3R6P-Qo0jiycw09EM5GSgiQo_sraDs2Wy4-S3i_s-WnyDTzmaQvgD2iBJg01Vz7huyjQdTEEmYKtvSA-I1CbqGmFCOsX9KGY8RYB_2ZvCIbffXTXUCUj9VGyiVrFxSK4oKCDM5axwOUc7IyGFw4FgIMc3plWgivZpTcZh8Dnn7v0oyrDauuJm8SLfGqu_2TnY2lyPuyIPkNvUEVGf9wHKt5XbfYAzg6bt4ufuT6N10N29ZoSCjUcE"/>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200 flex items-center justify-center rounded-full overflow-hidden border-2 border-surface-container-highest">
+<img alt="User profile avatar" class="w-8 h-8 object-cover" data-alt="Close up portrait of a young woman with natural makeup in soft warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKkd0GTLzmrliKNnzQR73uM0e7Iu6eOY6f6NovklV0XWFQ2tC4JQ-LO4-6k5nChJ27NAwcJazfcQmlRvNAwyUtN-kr3ZgnImfKCJVfFU9-GexJflssFsOX1whp_-ZIcGIEqZ0v91Y_75cP9dPU_o6_KpAmqEHh9TeivAXCAnGup2YeCnjaqi2xhkAkWX-ULAeaWPohqf0_95Fi8syzqdomfkY4Q-LFQSHc3HMzJ9qiai8SUBPrPGpMjPQGo_LspoCH2QOEhBeNqUC"/>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[100px] pb-[140px] px-margin-page max-w-2xl mx-auto flex flex-col gap-stack-lg">
+<!-- Header area for the canvas -->
+<div class="px-2">
+<h2 class="font-display-accent text-display-accent text-primary font-bold">חברות הלפשה</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">אנשים שאני אוהב לחלוק איתם רגעים.</p>
+</div>
+<!-- Profile Card 1 -->
+<article class="bg-surface-container-lowest rounded-3xl p-margin-page shadow-[0_24px_40px_-15px_rgba(255,197,197,0.2)] border border-surface-container-highest relative overflow-hidden group">
+<!-- Decorative Doodle -->
+<svg class="absolute top-6 left-6 w-5 h-5 text-tertiary-fixed-dim opacity-60 group-hover:-rotate-12 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2C12 2 14 9 20 12C14 15 12 22 12 22C12 22 10 15 4 12C10 9 12 2 12 2Z"></path>
+</svg>
+<!-- Identity Header -->
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="relative">
+<img alt="Lily Chen" class="w-20 h-20 rounded-full object-cover border-4 border-surface shadow-sm" data-alt="Portrait of a young woman smiling brightly in soft natural light, warm scrapbook aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwuH2Mcq6lhQ7vGSL1Kt3ncAs4D_nNzRLXgo_vrQRRoKnfgddeSZXKdgGUQ9jdxnlmHmzyqPu4xhHRyBIgxrxq30cbZeStcpdfYKAIMr2I6cgFT3RZUDQYZL2IPvgzgejGjx-7Dnbw7MO-m3ucjwjr05PHTnKU5MSSGVBvyEk8hGJM9Y03m85_ji5cfocbVSvo2mtt4J3t1ez6J-qeitbWX4ZCVRPpKUZuBXPk9E8foDpneNSY_EUidgEkDIh6RSUcEwCQSMycCyTt"/>
+<div class="absolute -bottom-1 -left-1 bg-surface-container w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">לילי צ'ן</h3>
+<p class="font-body-md text-body-md text-primary italic mt-1 leading-snug">"תמיד מחפשת את המאפה המושלם."</p>
+</div>
+</div>
+<!-- Bento Details Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-card mb-stack-md">
+<!-- Location/Access -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-3 items-start relative overflow-hidden">
+<!-- Soft gradient background accent -->
+<div class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-primary-container/30 to-transparent rounded-br-full pointer-events-none"></div>
+<span class="material-symbols-outlined text-tertiary mt-1">lock</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mb-1">גישה לבניין</p>
+<p class="font-body-md text-body-md text-on-surface">רח' מייפל 124, דירה 302</p>
+<div class="inline-flex items-center gap-1 mt-1 bg-tertiary-container/30 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-tertiary">key</span>
+<span class="font-body-md text-body-md text-tertiary font-medium">4921</span>
+</div>
+</div>
+</div>
+<!-- Personal Trivia -->
+<div class="flex flex-col gap-gutter-card">
+<div class="bg-surface-container-low rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">cake</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-widest mb-0.5">יום הולדת</p>
+<p class="font-body-md text-body-md text-on-surface">12 באוקטובר</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Foods I Hate -->
+<div class="mt-stack-sm border-t border-surface-container-highest/50 pt-stack-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[16px]">sentiment_very_dissatisfied</span>
+                    מאכלים שאני שונאת
+                </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-4 py-2 rounded-xl border border-outline-variant/30 shadow-sm shadow-surface-container-highest/20 skew-x-[-2deg]">
+                        כוסברה
+                    </span>
+<span class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-4 py-2 rounded-xl border border-outline-variant/30 shadow-sm shadow-surface-container-highest/20 skew-x-[1deg]">
+                        ליקריץ שחור
+                    </span>
+<span class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-4 py-2 rounded-xl border border-outline-variant/30 shadow-sm shadow-surface-container-highest/20 skew-x-[-1deg]">
+                        פטריות
+                    </span>
+</div>
+</div>
+</article>
+<!-- Profile Card 2 -->
+<article class="bg-surface-container-lowest rounded-3xl p-margin-page shadow-[0_24px_40px_-15px_rgba(255,197,197,0.2)] border border-surface-container-highest relative overflow-hidden group">
+<svg class="absolute top-6 left-6 w-6 h-6 text-secondary-fixed-dim opacity-50 group-hover:rotate-12 transition-transform duration-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M12 2v20M17 5l-10 14M22 12H2M19 17L5 7"></path>
+</svg>
+<!-- Identity Header -->
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="relative">
+<img alt="Marcus Thorne" class="w-20 h-20 rounded-full object-cover border-4 border-surface shadow-sm" data-alt="Portrait of a young man with a slight beard in soft natural light, warm scrapbook aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl7VDyoU_aSlbrsZZ8Z9rURV5xuCBOeOyjH8bYwS3LYL0S15exRMxDvu_vdG-kfu8G-PG77wqBDdzDybAP8ND_EHdasK7B3TPttVFxZ4wJNeKPaf8NZ44DUFIG3ydZQ6YxGYkCBaBo6h-_krRezqTfFEyNQFWcO8c4C__6Qvw8Ud69QXkR7ZLgTSRQ_Rw33nMdWR_w21FFt8ikI38607Nj4Cxren4T67gzRGwB5Z0iU8bUZRjyLkEzPjPFzhxpRnAhDBfO5VABwa62"/>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">מרקוס ת'ורן</h3>
+<p class="font-body-md text-body-md text-primary italic mt-1 leading-snug">"צמחים &gt; אנשים."</p>
+</div>
+</div>
+<!-- Bento Details Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-card mb-stack-md">
+<!-- Location/Access -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-3 items-start relative overflow-hidden">
+<div class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-secondary-container/30 to-transparent rounded-br-full pointer-events-none"></div>
+<span class="material-symbols-outlined text-tertiary mt-1">lock</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mb-1">גישה לבניין</p>
+<p class="font-body-md text-body-md text-on-surface">דרך ווילו 88, דירה 2B</p>
+<div class="inline-flex items-center gap-1 mt-1 bg-surface-container-high px-2 py-1 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant italic">הקודן שבור, תתקשרו אלי</span>
+</div>
+</div>
+</div>
+<!-- Personal Trivia -->
+<div class="flex flex-col gap-gutter-card">
+<div class="bg-surface-container-low rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">cake</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-widest mb-0.5">יום הולדת</p>
+<p class="font-body-md text-body-md text-on-surface">4 במרץ</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Foods I Hate -->
+<div class="mt-stack-sm border-t border-surface-container-highest/50 pt-stack-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[16px]">sentiment_very_dissatisfied</span>
+                    מאכלים שאני שונאת
+                </p>
+<div class="flex flex-wrap gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-4 py-2 rounded-xl border border-outline-variant/30 shadow-sm shadow-surface-container-highest/20 skew-x-[2deg]">
+                        זיתים
+                    </span>
+<span class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-4 py-2 rounded-xl border border-outline-variant/30 shadow-sm shadow-surface-container-highest/20 skew-x-[-1.5deg]">
+                        גבינה כחולה
+                    </span>
+</div>
+</div>
+</article>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<!-- Logic: The user is on a Profiles/Friends screen. Semantic mapping matches the "group" icon. Therefore, "group" is active. -->
+<nav class="bg-white/80 dark:bg-zinc-900/90 backdrop-blur-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 rounded-t-[32px] border-t border-rose-100/50 dark:border-zinc-800 shadow-[0_-10px_40px_rgba(255,197,197,0.2)] md:hidden">
+<!-- group - ACTIVE -->
+<button class="flex flex-col items-center justify-center bg-rose-50 dark:bg-rose-900/20 text-rose-500 dark:text-rose-300 rounded-full w-12 h-12 relative after:content-['\u2726'] after:absolute after:-top-1 after:-right-1 after:text-[10px] active:scale-90 duration-300 ease-out" title="פרופילים">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="sr-only">פרופילים</span>
+</button>
+<!-- favorite - INACTIVE -->
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" title="מקומות">
+<span class="material-symbols-outlined">favorite</span>
+<span class="sr-only">מקומות</span>
+</button>
+<!-- auto_stories - INACTIVE -->
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" title="זכרונות">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="sr-only">זכרונות</span>
+</button>
+<!-- crystal_ball - INACTIVE -->
+<button class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-600 w-12 h-12 hover:text-rose-400 dark:hover:text-rose-200 transition-colors" title="תחזיות">
+<span class="material-symbols-outlined">glass_cup</span>
+<span class="sr-only">תחזיות</span>
+</button>
+</nav>
+</body></html>

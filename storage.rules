@@ -1,0 +1,41 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isReasonableSize() {
+      // 10 MB cap; tweak if you want to allow larger uploads.
+      return request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Memories: memories/{memoryId}/{filename}
+    match /memories/{memoryId}/{filename} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isReasonableSize();
+    }
+
+    // Profile avatars: profiles/{profileId}/{filename}
+    match /profiles/{profileId}/{filename} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isReasonableSize();
+    }
+
+    // Place photos: places/{placeId}/{filename}
+    match /places/{placeId}/{filename} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImage() && isReasonableSize();
+    }
+
+    // Default deny.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
