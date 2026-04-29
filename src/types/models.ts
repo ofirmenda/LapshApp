@@ -11,18 +11,31 @@ export interface AppUser {
   createdAt: Timestamp;
 }
 
+// One physical place we might need to enter when visiting this friend.
+// `label` differentiates several addresses on the same profile (e.g. "אמא" /
+// "אבא" for friends with separated parents). `buildingCode` is freeform
+// because real-world entry codes vary wildly: "4921", "מפתח 3316",
+// "פעמון 1369 פעמון", etc.
+export interface ProfileAddress {
+  label?: string;
+  street: string;
+  buildingCode?: string;
+}
+
 export interface Profile {
   id: string;
   name: string;
   avatarUrl?: string;
   motto?: string;
-  address?: string;
-  buildingCode?: string;
+  addresses: ProfileAddress[];
   foodsDisliked: string[];
-  birthday?: string; // ISO date or freeform "12 באוקטובר"
+  birthday?: string; // freeform "14 באוקטובר" — no year by design
   favoriteCoffee?: string;
   notes?: string;
   createdBy: string; // uid
+  // The Firebase auth uid of the friend who claimed this profile during onboarding.
+  // Undefined = profile is unclaimed and selectable on the ClaimProfileScreen.
+  claimedByUid?: string;
   updatedAt: Timestamp;
 }
 

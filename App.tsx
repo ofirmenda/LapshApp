@@ -3,6 +3,8 @@ import { ActivityIndicator, I18nManager, StatusBar, View } from 'react-native';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useFonts, AmaticSC_400Regular, AmaticSC_700Bold } from '@expo-google-fonts/amatic-sc';
+import { VarelaRound_400Regular } from '@expo-google-fonts/varela-round';
 import { MembersScreen } from './src/screens/MembersScreen';
 import { PlacesScreen } from './src/screens/PlacesScreen';
 import { MemoriesScreen } from './src/screens/MemoriesScreen';
@@ -10,6 +12,7 @@ import { PredictionsScreen } from './src/screens/PredictionsScreen';
 import { BottomTabBar } from './src/components/BottomTabBar';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { AuthGate } from './src/screens/auth/AuthGate';
+import { ClaimProfileScreen } from './src/screens/auth/ClaimProfileScreen';
 import { colors } from './src/theme';
 
 if (!I18nManager.isRTL) {
@@ -52,6 +55,7 @@ function Root() {
     );
   }
   if (status === 'signedOut') return <AuthGate />;
+  if (status === 'needsLink') return <ClaimProfileScreen />;
   return (
     <NavigationContainer theme={navTheme}>
       <MainTabs />
@@ -60,6 +64,20 @@ function Root() {
 }
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    AmaticSC_400Regular,
+    AmaticSC_700Bold,
+    VarelaRound_400Regular,
+  });
+
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
+        <ActivityIndicator color={colors.primary} />
+      </View>
+    );
+  }
+
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />

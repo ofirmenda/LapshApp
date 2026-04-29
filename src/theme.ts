@@ -80,16 +80,24 @@ export const radii = {
   full: 9999,
 };
 
-// Stitch uses Amatic SC as a display/accent face. RN can't load Google fonts
-// without expo-font; we keep semantic tokens so screens can swap to a loaded
-// font family later without changing any layout values.
+// Headlines use Amatic SC (handwritten display face); body uses Varela Round
+// (rounded sans). Both are loaded in App.tsx via @expo-google-fonts.
+// fontWeight is intentionally omitted when fontFamily is set — the font file
+// already carries the weight (e.g. AmaticSC_700Bold), and adding fontWeight
+// would force RN to synthesise a fake-bold over an already-bold glyph.
+export const fonts = {
+  displayBold: 'AmaticSC_700Bold',
+  displayRegular: 'AmaticSC_400Regular',
+  bodyRegular: 'VarelaRound_400Regular',
+};
+
 export const typography = {
-  displayAccent: { fontSize: 36, lineHeight: 44, fontWeight: '700' as const, letterSpacing: -0.6 },
-  headlineLg: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const },
-  headlineMd: { fontSize: 22, lineHeight: 28, fontWeight: '700' as const },
-  bodyLg: { fontSize: 18, lineHeight: 26, fontWeight: '400' as const },
-  bodyMd: { fontSize: 16, lineHeight: 24, fontWeight: '400' as const },
-  labelSm: { fontSize: 12, lineHeight: 16, fontWeight: '600' as const, letterSpacing: 0.6 },
+  displayAccent: { fontFamily: fonts.displayBold, fontSize: 36, lineHeight: 44, letterSpacing: -0.6 },
+  headlineLg: { fontFamily: fonts.displayBold, fontSize: 28, lineHeight: 36 },
+  headlineMd: { fontFamily: fonts.displayBold, fontSize: 22, lineHeight: 28 },
+  bodyLg: { fontFamily: fonts.bodyRegular, fontSize: 18, lineHeight: 26 },
+  bodyMd: { fontFamily: fonts.bodyRegular, fontSize: 16, lineHeight: 24 },
+  labelSm: { fontFamily: fonts.bodyRegular, fontSize: 12, lineHeight: 16, letterSpacing: 0.6 },
 };
 
 export const shadows = {

@@ -2,18 +2,28 @@ import React from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, heroAvatar, logoUrl, shadows } from '../theme';
+import { Avatar } from './Avatar';
+import { useAuth } from '../context/AuthContext';
+import { colors, logoUrl, shadows } from '../theme';
 
 export function TopAppBar() {
   const insets = useSafeAreaInsets();
+  const { myProfile } = useAuth();
+
   return (
     <View style={[styles.bar, { paddingTop: insets.top + 8 }]}>
       <Pressable hitSlop={8} style={styles.iconButton}>
         <MaterialIcons name="auto-awesome" size={24} color={colors.rose400} />
       </Pressable>
       <Image source={{ uri: logoUrl }} style={styles.logo} />
-      <Pressable hitSlop={8} style={styles.avatarRing}>
-        <Image source={{ uri: heroAvatar }} style={styles.avatar} />
+      <Pressable hitSlop={8}>
+        <Avatar
+          uri={myProfile?.avatarUrl}
+          name={myProfile?.name ?? '?'}
+          size={40}
+          borderColor={colors.surfaceContainerHighest}
+          borderWidth={2}
+        />
       </Pressable>
     </View>
   );
@@ -50,13 +60,4 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     resizeMode: 'cover',
   },
-  avatarRing: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: colors.surfaceContainerHighest,
-  },
-  avatar: { width: '100%', height: '100%' },
 });
